@@ -1,0 +1,56 @@
+{
+  "manifest_version": 3,
+  "name": "Multi AI Split Screen",
+  "version": "1.1.2",
+  "description": "Compare multiple AI chats side by side with synchronized input.",
+  "author": "aLong",
+  "homepage_url": "https://github.com/aL0ng-z/multi-ai-split-plugin",
+  "permissions": [
+    "contextMenus",
+    "storage",
+    "tabs",
+    "scripting",
+    "declarativeNetRequest",
+    "declarativeNetRequestWithHostAccess",
+    "system.display",
+    "webNavigation",
+    "clipboardWrite"
+  ],
+  "host_permissions": [
+    "https://www.doubao.com/*",
+    "https://www.kimi.com/*",
+    "https://kimi.moonshot.cn/*",
+    "https://chat.deepseek.com/*",
+    "https://chat.qwen.ai/*",
+    "https://chatglm.cn/*",
+    "https://gemini.google.com/*",
+    "https://chatgpt.com/*",
+    "https://grok.com/*",
+    "https://claude.ai/*"
+  ],
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "ruleset_1",
+        "enabled": true,
+        "path": "rules.json"
+      }
+    ]
+  },
+  "action": {
+    "default_title": "Multi AI Split Screen",
+    "default_icon": {
+      "16": "resources/icon16.png",
+      "48": "resources/icon48.png",
+      "128": "resources/icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "icons": {
+    "16": "resources/icon16.png",
+    "48": "resources/icon48.png",
+    "128": "resources/icon128.png"
+  }
+}

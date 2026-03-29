@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Multi AI Split Screen</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <!-- 分屏显示区域 - 放在最上面 -->
+    <div id="splitContainer" class="split-container layout-4">
+      <!-- 分屏将通过 JavaScript 动态生成 -->
+    </div>
+
+    <!-- 底部控制面板 -->
+    <div class="control-panel">
+      <div class="panel-row">
+        <div class="layout-section">
+          <span class="label">布局:</span>
+          <select id="layoutSelect" class="control-select">
+            <option value="2">2 分屏</option>
+            <option value="3">3 分屏</option>
+            <option value="4" selected>4 分屏</option>
+            <option value="6">6 分屏</option>
+          </select>
+        </div>
+        <div class="input-section">
+          <textarea id="globalInput" placeholder="输入内容，Shift+Enter 换行，Ctrl+Enter 发送到所有分屏..." rows="1"></textarea>
+          <input type="file" id="fileInput" multiple accept="image/*,.pdf,.doc,.docx,.txt,.md" style="display: none;">
+          <button id="attachBtn" class="action-btn" title="添加附件">📎</button>
+          <button id="sendAllBtn" class="send-btn">发送全部</button>
+        </div>
+        <div id="fileList" class="file-list"></div>
+        <div class="action-section">
+          <button id="refreshAllBtn" class="action-btn" title="刷新全部">🔄</button>
+          <button id="settingsBtn" class="action-btn" title="设置">⚙️</button>
+        </div>
+      </div>
+      <div id="statusText" class="status-text">就绪</div>
+    </div>
+  </div>
+
+  <!-- 分屏配置弹窗 -->
+  <div id="splitConfigModal" class="modal hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>配置分屏 <span id="splitIndex"></span></h2>
+        <button id="closeSplitConfig" class="close-btn">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="setting-group">
+          <label>选择模型:</label>
+          <select id="splitModelSelect"></select>
+        </div>
+        <div class="setting-actions">
+          <button id="saveSplitConfig" class="send-btn">确定</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 设置弹窗 -->
+  <div id="settingsModal" class="modal hidden">
+    <div class="modal-content modal-content-large">
+      <div class="modal-header">
+        <h2>⚙️ 设置</h2>
+        <button id="closeSettings" class="close-btn">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="setting-section">
+          <h3>发送设置</h3>
+          <div class="setting-group">
+            <label>发送间隔 (ms):</label>
+            <input type="number" id="autoSendDelay" value="300" min="0" max="3000">
+            <span class="setting-hint">每个分屏之间的发送延迟</span>
+          </div>
+        </div>
+
+        <div class="setting-section">
+          <h3>默认布局</h3>
+          <div class="setting-group">
+            <label>默认分屏数:</label>
+            <select id="defaultLayoutSelect" class="control-select">
+              <option value="2">2 分屏</option>
+              <option value="3">3 分屏</option>
+              <option value="4">4 分屏</option>
+              <option value="6">6 分屏</option>
+            </select>
+          </div>
+          <div class="setting-group">
+            <label>默认模型配置:</label>
+            <div id="defaultModelsContainer" class="models-container">
+              <!-- 动态生成 -->
+            </div>
+          </div>
+        </div>
+
+        <div class="setting-actions">
+          <button id="applyDefaultLayout" class="action-btn-text">应用到当前</button>
+          <button id="saveSettings" class="send-btn">保存设置</button>
+        </div>
+
+        <p class="hint">提示：「保存设置」将默认配置保存下来，下次打开插件时生效。「应用到当前」会立即应用默认配置到当前会话。</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
